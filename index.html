@@ -169,11 +169,12 @@ document.addEventListener('visibilitychange',main);label();
 document.readyState==='complete'?main():addEventListener('load',main);
 /* Lawatan 3D: main sendiri tanpa bunyi apabila kelihatan, berhenti apabila ditinggalkan.
    Jika pengguna menekan jeda sendiri, video tidak disambung secara automatik. */
-const tur=$('#tur'),bunyi=$('#bunyi');let auto=!calm&&!jimat,kita=false;
+const tur=$('#tur'),bunyi=$('#bunyi');let auto=!calm&&!jimat,kita=false,nisbah=0;
 tur.src=(innerWidth<=760?'lawatan-p':'lawatan-l')+'.mp4';
 const henti=()=>{if(!tur.paused){kita=true;tur.pause()}};
-new IntersectionObserver(e=>{if(e[0].intersectionRatio>=.5){if(auto&&!document.hidden)tur.play().catch(()=>{})}else if(e[0].intersectionRatio<.15)henti()},{threshold:[0,.15,.5]}).observe(tur);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)henti()});
+const sambung=()=>{if(nisbah>=.5&&auto&&!document.hidden)tur.play().catch(()=>{})};
+new IntersectionObserver(e=>{nisbah=e[e.length-1].intersectionRatio;if(nisbah>=.5)sambung();else if(nisbah<.15)henti()},{threshold:[0,.15,.5]}).observe(tur);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)henti();else sambung()});
 tur.addEventListener('pause',()=>{if(!kita&&!tur.ended&&!tur.seeking)auto=false;kita=false});
 tur.addEventListener('play',()=>{if(!calm)auto=true});
 tur.addEventListener('ended',()=>{auto=false;tur.currentTime=66});
