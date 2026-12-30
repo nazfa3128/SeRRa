@@ -69,7 +69,7 @@ nav{display:flex;gap:30px}nav a{display:flex;align-items:center;min-height:44px;
 #q{width:100%;height:56px;padding:0 18px;border:0;border-radius:3px;background:#fff;color:#2b2230;font:400 18px "Albert Sans",sans-serif}#q::placeholder{color:#6f6375}
 #q:focus-visible{outline:3px solid #e79ae7;outline-offset:2px}
 #fkod{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}#kod{flex:1 1 220px;max-width:380px;height:56px;padding:0 18px;border:0;border-radius:3px;background:#fff;color:#2b2230;font:400 18px "Albert Sans",sans-serif}#kod::placeholder{color:#6f6375}#kod:focus-visible{outline:3px solid #e79ae7;outline-offset:2px}
-#fkod .btn{height:56px;border:0;font:600 17px "Albert Sans",sans-serif;cursor:pointer}#fkod label{display:flex;align-items:center;gap:10px;min-height:44px}#fkod [type=checkbox]{width:20px;height:20px;accent-color:#b83ab8}#kunci{padding-bottom:64px}#ralat{margin:14px 0 0;min-height:1.6em;color:#fff;font-weight:600}
+#fkod .btn{height:56px;border:0;font:600 17px "Albert Sans",sans-serif;cursor:pointer}#fkod label{display:flex;align-items:center;gap:10px;min-height:44px}#fkod [type=checkbox]{width:20px;height:20px;accent-color:#b83ab8}#kunci{padding-bottom:64px}#kunci #petunjuk{flex-basis:100%;margin:0}@media(max-width:640px){#kod{order:-2}#kunci #petunjuk{order:-1}}#ralat{margin:14px 0 0;min-height:1.6em;color:#fff;font-weight:600}
 #tutup{margin-bottom:56px;min-height:44px;border:0;background:none;padding:0;font:inherit;color:var(--teks);text-decoration:underline;text-underline-offset:4px;cursor:pointer}[hidden]{display:none!important}
 .mod{display:flex;margin:0;padding:0;border:1px solid #b57cc6;border-radius:3px;overflow:hidden}.mod label{display:grid;place-items:center;min-height:54px;padding:0 18px;cursor:pointer;font-weight:600;font-size:16px}
 .mod input{position:absolute;opacity:0;width:1px;height:1px}.mod label:has(:checked){background:#fff;color:#5b1a73}.mod label:has(:focus-visible){outline:3px solid #e79ae7;outline-offset:-3px}
@@ -100,7 +100,7 @@ details{margin-top:24px;border-top:3px solid var(--mag)}summary{min-height:52px;
 </style>
 <section id="buku">
   <div class="kepala" id="kunci"><div class="wrap"><h2>Buku Pengurusan 2027</h2><p>Untuk warga guru SK Ru Rendang sahaja. Masukkan kod guru untuk membukanya.</p>
-    <form id="fkod"><input id="kod" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Kod guru" placeholder="Kod guru" required><button class="btn">Buka buku</button><label><input type="checkbox" id="ingat" checked>Ingat pada peranti ini</label></form><p id="ralat" role="alert"></p></div></div>
+    <form id="fkod"><input id="kod" type="text" inputmode="numeric" aria-describedby="petunjuk" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Kod guru" placeholder="Kod guru" required><button class="btn">Buka buku</button><label><input type="checkbox" id="ingat" checked>Ingat pada peranti ini</label><p id="petunjuk">Petunjuk: kod sekolah, nombor sahaja.</p></form><p id="ralat" role="alert"></p></div></div>
   <div id="terbuka" hidden><div class="kepala"><div class="wrap"><h2>Buku Pengurusan 2027</h2><p>Cari guru untuk melihat semua jawatannya, atau cari AJK untuk melihat senarai ahlinya.</p>
     <div class="cari" role="search"><input id="q" type="search" autocomplete="off" aria-label="Cari nama guru atau nama AJK" placeholder="Contoh: nama guru, disiplin, kantin">
       <fieldset class="mod" aria-label="Cari berdasarkan"><label><input type="radio" name="mod" id="mod-semua" value="semua" checked>Semua</label><label><input type="radio" name="mod" id="mod-guru" value="guru">Nama guru</label><label><input type="radio" name="mod" id="mod-ajk" value="ajk">Nama AJK</label></fieldset></div>
@@ -184,7 +184,7 @@ bunyi.onclick=()=>{if(tur.muted||!tur.volume){tur.muted=false;if(!tur.volume)tur
 </script>
 <script>
 {
-/* Buku pengurusan disulitkan dalam buku.bin. Nama dan gambar guru hanya wujud dalam pelayar selepas kod guru dimasukkan. */
+/* Buku pengurusan disulitkan dalam buku-2027.bin. Nama dan gambar guru hanya wujud dalam pelayar selepas kod guru dimasukkan. */
 const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const BAB=['','Pentadbiran','Kurikulum','Hal Ehwal Murid','Kokurikulum'],norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’']/g,'').replace(/[^a-z0-9@]+/g,' ').trim();
 const wide=matchMedia('(min-width:901px)');let O=[],J=[],tab=1,sel='';
@@ -233,10 +233,13 @@ addEventListener('hashchange',()=>{if(O.length)laluan()});
 const bersih=t=>t.toLowerCase().replace(/[^a-z0-9]/g,''),simpan={get(){try{return localStorage.getItem('serra-kod')}catch{}},set(v){try{v?localStorage.setItem('serra-kod',v):localStorage.removeItem('serra-kod')}catch{}}};
 let fail;
 async function buka(kod){
- fail??=fetch('buku.bin').then(r=>{if(!r.ok)throw Error('fail');return r.arrayBuffer()});let b;try{b=await fail}catch(e){fail=null;throw e}
+ fail??=fetch('buku-2027.bin').then(r=>{if(!r.ok)throw Error('fail');return r.arrayBuffer()});let b;try{b=await fail}catch(e){fail=null;throw e}
  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(bersih(kod)),'PBKDF2',false,['deriveKey']);
- const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b.slice(0,16),iterations:600000},k,{name:'AES-GCM',length:256},false,['decrypt']);
- let t;try{t=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},key,b.slice(28))}catch{return false}
+ const kk=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b.slice(0,16),iterations:600000},k,{name:'AES-GCM',length:256},false,['decrypt']);
+ const n=new Uint8Array(b)[16],q=17+n*60;let key;
+ for(let i=0;i<n&&!key;i++){const o=17+i*60;try{key=await crypto.subtle.importKey('raw',await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(o,o+12)},kk,b.slice(o+12,o+60)),'AES-GCM',false,['decrypt'])}catch{}}
+ if(!key)return false;
+ const t=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(q,q+12)},key,b.slice(q+12));
  const d=JSON.parse(new TextDecoder().decode(t));O=d.orang;J=d.jk;O.forEach(p=>{p.k=norm(nama(p)+' cikgu');p.r=[]});
  J.forEach(j=>{j.k=norm(j.t+' ajk jk '+BAB[j.b]);j.r.forEach(([a,o,t,c,g])=>{if(o>=0)O[o].r.push({j,a,c,g})})});
  $('#kunci').hidden=true;$('#terbuka').hidden=false;
