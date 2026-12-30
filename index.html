@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>SK Ru Rendang</title>
+<meta name="description" content="Laman web SK Ru Rendang, Marang, Terengganu, dengan lawatan 3D kawasan sekolah.">
+<link rel="icon" href="logo.webp">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;600&family=Gelasio:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#262626,#f2f2f2);--soft:light-dark(#5c5c5c,#b5b5b5);--line:light-dark(#d9d9d9,#3a3a3a);--band:#262626;--blue:#1763d6;--link:light-dark(#1558c0,#7fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px;background:#6d7a72}
+body{margin:0;color:var(--ink);font:400 17px/1.6 "Albert Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:300;line-height:1.12;text-wrap:balance}h2{font-size:clamp(30px,4vw,44px)}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid #8fbaff;outline-offset:3px}
+.wrap{max-width:1240px;margin:auto;padding-inline:clamp(20px,5vw,56px)}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 30px;border-radius:3px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;transition:background .2s}.btn:hover{background:#0f4eb0}
+#stage,#stage img,#stage canvas{position:fixed;inset:0;width:100%;height:100lvh;z-index:-1}
+#stage img{object-fit:cover}#stage canvas{opacity:0;transition:opacity .9s}#stage.on canvas{opacity:1}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage" aria-hidden="true"><picture><source media="(max-aspect-ratio:4/5)" data-srcset="poster-p.webp"><img data-src="poster-l.webp" alt=""></picture></div>
+
+<style>
+header{position:fixed;inset:0 0 auto;z-index:5;color:#fff;transition:background .3s,color .3s}
+header:not(.solid){background:linear-gradient(#0009,#0000)}header.solid{background:var(--bg);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;font-size:18px;min-height:44px}
+nav{display:flex;gap:30px}nav a{display:flex;align-items:center;min-height:44px;text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+#menu{display:none;width:48px;height:48px;margin-right:-12px;border:0;background:none;color:inherit;padding:12px}
+#menu span{display:block;height:2px;margin:5px 0;background:currentColor}
+@media(max-width:760px){#menu{display:block}nav{display:none;position:absolute;inset:64px 0 auto;flex-direction:column;gap:0;padding:8px 20px 20px;background:var(--bg);color:var(--ink)}nav.open{display:flex}nav a{min-height:54px;border-bottom:1px solid var(--line)}}
+#latar,#latar img,#latar video{position:absolute;inset:0;width:100%;height:100%}#latar img,#latar video{object-fit:cover}#latar video{opacity:0;transition:opacity .6s}#latar video.on{opacity:1}
+#utama>.wrap{position:relative;z-index:2;text-shadow:0 1px 18px #0009}#play{z-index:2}#utama .btn{text-shadow:none}#utama{position:relative;overflow:hidden;height:100svh;min-height:520px;color:#fff;background:#3c4a3c}#utama::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#000b 0,#0006 34%,#0000 66%),linear-gradient(#0007,#0000 26%)}
+#utama .wrap{padding-top:clamp(112px,20vh,190px)}
+#utama h1{font-size:clamp(38px,5.4vw,66px)}#utama p{margin:14px 0 30px;font-size:clamp(19px,2vw,24px);font-weight:300}
+#play{position:absolute;right:clamp(16px,4vw,48px);bottom:28px;min-height:44px;padding:0 18px;border:1px solid #fffa;border-radius:3px;background:#0008;color:#fff;font:600 15px "Albert Sans",sans-serif;cursor:pointer}
+@media(max-width:760px){#utama::before{background:linear-gradient(#000a 0,#0007 46%,#0000 72%)}#utama .btn{padding:0 22px}}
+</style>
+<header id="top"><div class="wrap">
+  <a class="logo" href="#utama"><img src="logo.webp" alt="" width="46" height="46">SK Ru Rendang</a>
+  <button id="menu" aria-label="Buka menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav aria-label="Menu utama"><a href="#buku">Buku pengurusan</a><a href="#lawatan">Lawatan 3D</a><a href="#opr">SeRRa OPR</a><a href="#hubungi">Hubungi</a></nav>
+</div></header>
+<main>
+<section id="utama"><div id="latar" aria-hidden="true"><picture><source media="(max-aspect-ratio:4/5)" srcset="hero-p.webp"><img src="hero-l.webp" alt="" fetchpriority="high"></picture><video id="klip" muted loop playsinline preload="none" disablepictureinpicture></video></div><div class="wrap">
+  <h1>SeRRa di hatiku.<br>Namamu teratas.</h1>
+  <p>SK Ru Rendang, Marang.</p>
+  <a class="btn" href="#buku">Buku Pengurusan Sekolah</a>
+</div><button id="play" type="button">Jeda video</button></section>
+
+<style>
+.band{background:var(--band);color:#fff;text-align:center;padding-block:clamp(72px,11vw,128px)}
+.band p{max-width:62ch;margin:20px auto 0;color:#e4e4e4}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Satu laman untuk seluruh warga SeRRa</h2>
+  <p>Capai buku pengurusan sekolah dengan satu klik, kemudian jelajah kawasan sekolah dalam bentuk 3D dari pintu masuk hingga ke padang.</p>
+</div></section>
+
+<style>
+/* Warna diambil daripada Buku Pengurusan 2027: ungu tua, magenta, ungu lembut */
+#buku{--ungu:light-dark(#5b1a73,#5b1a73);--mag:#b83ab8;--lembut:light-dark(#eedcf2,#38204a);--jalur:light-dark(#faf5fb,#1d1524);--teks:light-dark(#5b1a73,#dcb4ea);--garis:light-dark(#e6d0ec,#432a52);background:light-dark(#fff,#150f1a);scroll-margin-top:-1px}
+#buku h2,#buku h3{font-family:Gelasio,Georgia,serif;font-weight:700}
+.kepala{background:var(--ungu);color:#fff;border-bottom:4px solid var(--mag);padding-block:clamp(96px,9vw,112px) 36px}
+.kepala p{margin:10px 0 26px;color:#eedcf2}
+.cari{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}
+#q{width:100%;height:56px;padding:0 18px;border:0;border-radius:3px;background:#fff;color:#2b2230;font:400 18px "Albert Sans",sans-serif}#q::placeholder{color:#6f6375}
+#q:focus-visible{outline:3px solid #e79ae7;outline-offset:2px}
+#fkod{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}#kod{flex:1 1 220px;max-width:380px;height:56px;padding:0 18px;border:0;border-radius:3px;background:#fff;color:#2b2230;font:400 18px "Albert Sans",sans-serif}#kod::placeholder{color:#6f6375}#kod:focus-visible{outline:3px solid #e79ae7;outline-offset:2px}
+#fkod .btn{height:56px;border:0;font:600 17px "Albert Sans",sans-serif;cursor:pointer}#fkod label{display:flex;align-items:center;gap:10px;min-height:44px}#fkod [type=checkbox]{width:20px;height:20px;accent-color:#b83ab8}#kunci{padding-bottom:64px}#ralat{margin:14px 0 0;min-height:1.6em;color:#fff;font-weight:600}
+#tutup{margin-bottom:56px;min-height:44px;border:0;background:none;padding:0;font:inherit;color:var(--teks);text-decoration:underline;text-underline-offset:4px;cursor:pointer}[hidden]{display:none!important}
+.mod{display:flex;margin:0;padding:0;border:1px solid #b57cc6;border-radius:3px;overflow:hidden}.mod label{display:grid;place-items:center;min-height:54px;padding:0 18px;cursor:pointer;font-weight:600;font-size:16px}
+.mod input{position:absolute;opacity:0;width:1px;height:1px}.mod label:has(:checked){background:#fff;color:#5b1a73}.mod label:has(:focus-visible){outline:3px solid #e79ae7;outline-offset:-3px}
+.tab{display:flex;flex-wrap:wrap;gap:4px 28px;border-bottom:1px solid var(--garis);margin-top:18px}
+.tab button,#kembali,.nm,#senarai button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:start;cursor:pointer}
+.tab button{min-height:50px;border-bottom:3px solid #0000;font-weight:600;color:var(--soft)}.tab button[aria-pressed=true]{border-color:var(--mag);color:var(--teks)}
+.dua{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:36px;padding-block:26px 88px;align-items:start}
+#senarai{position:sticky;top:78px;max-height:calc(100vh - 100px);overflow-y:auto;overscroll-behavior:contain}
+#senarai h3{font-size:17px;color:var(--teks);padding:12px 0 6px}
+#senarai button{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:7px 10px;border-bottom:1px solid var(--garis);line-height:1.3;font-size:16px}
+#senarai button:hover{background:var(--jalur)}#senarai button[aria-current=true]{background:var(--lembut);color:var(--teks);font-weight:600}
+#senarai small{margin-inline-start:auto;flex:none;color:var(--soft);font-size:14px;font-weight:400}
+mark{background:#f4c9f4;color:#3b0f4d}
+.av{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--lembut);color:var(--teks);display:grid;place-items:center;font-weight:600;font-size:15px}
+[aria-current=true] .av{background-color:light-dark(#fff,#5b1a73)}.av.k{border:1px dashed var(--mag);background:none}
+.bar{background:var(--ungu);color:#fff;border-inline-start:7px solid #b57cc6;border-bottom:3px solid var(--mag);padding:14px 18px}.bar h3{font-size:clamp(19px,2.2vw,23px);line-height:1.25}.bar p{font-size:15px;color:#eedcf2;margin-top:3px}
+.brs{display:grid;grid-template-columns:minmax(0,170px) 44px minmax(0,1.5fr) minmax(0,1fr);gap:4px 14px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--garis);min-height:62px;line-height:1.35}
+.brs:nth-child(even){background:var(--jalur)}.brs b{font-weight:600;color:var(--teks);font-size:16px}.brs>span:last-child{color:var(--soft);font-size:16px}
+.brs.tj{min-height:0;background:var(--lembut);font-size:15px}.brs.tj :nth-child(2){grid-column:span 2}.kump{background:var(--lembut);color:var(--teks);font-weight:600;padding:8px 14px}
+.nm{min-height:44px;text-decoration:underline;text-decoration-color:var(--garis);text-underline-offset:4px}.nm:hover{text-decoration-color:var(--mag)}.kos{color:light-dark(#a02ca0,#ea9bea);font-style:italic}
+details{margin-top:24px;border-top:3px solid var(--mag)}summary{min-height:52px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:var(--teks)}summary::after{content:"+";margin-inline-start:auto;font-size:24px;font-weight:400}[open]>summary::after{content:"\2013"}
+.tg{margin:0;padding:0 0 8px;list-style:none}.tg li{padding:5px 0 5px 34px;position:relative}.tg i{position:absolute;left:0;font-style:normal;font-weight:600;color:light-dark(#a02ca0,#ea9bea)}.tg .h{padding:16px 0 4px;font-weight:600;color:var(--teks)}.tg .b{padding-left:52px}.tg .b i{left:34px}
+.org{display:flex;gap:20px;align-items:center;background:var(--ungu);color:#fff;border-bottom:3px solid var(--mag);padding:22px}.org .av{width:104px;height:104px;font-size:32px;border:3px solid #b57cc6}.org h3{font-size:clamp(21px,2.6vw,28px);line-height:1.2}.org p{color:#eedcf2;margin-top:4px}
+.tgs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:2px 18px;align-items:center;padding:6px 14px;border-bottom:1px solid var(--garis);line-height:1.35}.tgs b{font-weight:600;color:var(--teks);font-size:16px}.tgs small{display:block;font-size:15px;color:var(--soft);font-weight:400}
+.nota{margin-top:18px;font-size:15px;color:var(--soft)}#kembali{display:none;min-height:48px;font-weight:600;color:var(--teks)}
+@media(max-width:900px){.dua{grid-template-columns:minmax(0,1fr)}#senarai{position:static;max-height:none}.dua.buka #senarai{display:none}.dua:not(.buka) #butir{display:none}.dua.buka #kembali{display:block}}
+@media(max-width:640px){.cari{grid-template-columns:minmax(0,1fr)}.mod label{flex:1;padding:0 6px;min-height:48px}.brs{grid-template-columns:44px minmax(0,1fr);padding:10px 6px}.brs.tj{display:none}.brs b{grid-column:2;grid-row:1;font-size:15px}.brs .av{grid-column:1;grid-row:1/4}.brs>:nth-child(3){grid-column:2}.brs>span:last-child{grid-column:2;font-size:15px}.brs>span:empty{display:none}.nm{min-height:32px}.org{padding:16px;gap:14px}.org .av{width:76px;height:76px;font-size:24px}.tgs{grid-template-columns:minmax(0,1fr);padding:9px 6px}.tab{gap:0 20px}}
+</style>
+<section id="buku">
+  <div class="kepala" id="kunci"><div class="wrap"><h2>Buku Pengurusan 2027</h2><p>Untuk warga guru SK Ru Rendang sahaja. Masukkan kod guru untuk membukanya.</p>
+    <form id="fkod"><input id="kod" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Kod guru" placeholder="Kod guru" required><button class="btn">Buka buku</button><label><input type="checkbox" id="ingat" checked>Ingat pada peranti ini</label></form><p id="ralat" role="alert"></p></div></div>
+  <div id="terbuka" hidden><div class="kepala"><div class="wrap"><h2>Buku Pengurusan 2027</h2><p>Cari guru untuk melihat semua jawatannya, atau cari AJK untuk melihat senarai ahlinya.</p>
+    <div class="cari" role="search"><input id="q" type="search" autocomplete="off" aria-label="Cari nama guru atau nama AJK" placeholder="Contoh: nama guru, disiplin, kantin">
+      <fieldset class="mod" aria-label="Cari berdasarkan"><label><input type="radio" name="mod" id="mod-semua" value="semua" checked>Semua</label><label><input type="radio" name="mod" id="mod-guru" value="guru">Nama guru</label><label><input type="radio" name="mod" id="mod-ajk" value="ajk">Nama AJK</label></fieldset></div>
+  </div></div>
+  <div class="wrap"><div class="tab" id="tab" role="group" aria-label="Bahagian buku"></div>
+    <div class="dua" id="dua"><div id="senarai" aria-live="polite"><p>Memuatkan senarai AJK.</p></div><div id="butir"><button id="kembali" type="button">Kembali ke senarai</button><div id="isi"></div></div></div><button id="tutup" type="button">Kunci semula pada peranti ini</button></div></div>
+</section>
+
+<style>
+#lawatan{color:#fff}
+#lawatan article{height:100vh;height:100lvh;display:flex;align-items:flex-end;background:linear-gradient(90deg,#000b,#0000 62%),linear-gradient(#0000 55%,#0008)}
+#lawatan{background:none}#lawatan .wrap{width:100%;margin-block:0;padding-bottom:clamp(90px,16vh,150px)}
+#lawatan h2{font-size:clamp(36px,5vw,60px)}#lawatan p{margin-top:14px;max-width:40ch;font-size:19px}
+@media(max-width:760px){#lawatan article{background:linear-gradient(#0000 45%,#000b 82%)}}
+</style>
+<section id="lawatan" aria-label="Lawatan 3D sekolah">
+  <article><div class="wrap"><h2>Blok A</h2><p>Bangunan Smart Room, menghadap dataran perhimpunan dan tiang bendera.</p></div></article>
+  <article><div class="wrap"><h2>Blok B</h2><p>Bangunan Dewan Sekolah. Jejantas di tingkat dua menyambungkannya dengan Blok A.</p></div></article>
+  <article><div class="wrap"><h2>Blok C</h2><p>Bangunan PPKI, bersebelahan kantin dan surau.</p></div></article>
+  <article><div class="wrap"><h2>Blok I dan Blok J</h2><p>Pejabat sekolah di Blok I. Mercu tanda We ♥ SeRRa berdiri di bulatan hadapannya.</p></div></article>
+  <article><div class="wrap"><h2>Padang sekolah</h2><p>Ruang sukan dan kokurikulum di hadapan blok utama.</p></div></article>
+</section>
+
+<style>
+#opr .btn{margin-top:32px}
+footer{background:var(--bg);padding-block:56px 40px}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}footer h3{font-size:17px;font-weight:600;margin-bottom:6px}footer p,footer a{color:var(--soft)}footer a{display:flex;align-items:center;min-height:44px;width:fit-content}
+footer small{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;font-size:14px;color:var(--soft)}
+@media(max-width:700px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="opr"><div class="wrap">
+  <h2>SeRRa OPR</h2>
+  <p>Cari laporan OPR dan PLC sekolah, atau hantar laporan baharu.</p>
+  <a class="btn" target="_blank" rel="noopener" href="https://nazfa3128.github.io/SeRRaOPR/">Buka SeRRa OPR</a>
+</div></section>
+</main>
+<footer id="hubungi"><div class="wrap">
+  <div><h3>Alamat</h3><p>SK Ru Rendang<br>21600 Marang, Terengganu</p></div>
+  <div><h3>Maklumat sekolah</h3><p>Kod sekolah TBA4022<br>PPD Marang</p></div>
+  <div><h3>Pautan</h3><a href="#buku">Buku pengurusan</a><a href="#lawatan">Lawatan 3D</a></div>
+  <small>Model 3D ialah gambaran ringkas kawasan sekolah, bukan pelan berskala.</small>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const nav=$('nav'),menu=$('#menu'),top=$('header');
+const setMenu=o=>{nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);head()};
+const clear=['#utama','#lawatan'].map($);
+function head(){const y=40;top.classList.toggle('solid',nav.classList.contains('open')||!clear.some(s=>{const r=s.getBoundingClientRect();return r.top<=y&&r.bottom>y}))}
+menu.onclick=()=>setMenu(!nav.classList.contains('open'));nav.onclick=()=>setMenu(false);
+addEventListener('scroll',head,{passive:true});head();
+
+/* Muatan ringan: gambar pegun muncul dahulu, video dimuat selepas halaman siap,
+   dan model 3D hanya dimuat apabila pengguna menghampiri Lawatan 3D. */
+const play=$('#play'),klip=$('#klip'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,net=navigator.connection||{};
+const jimat=net.saveData||/2g/.test(net.effectiveType||'');let mahu=!calm&&!jimat,nampak=true;
+const label=()=>play.textContent=mahu?'Jeda video':'Main video';
+function main(){
+ if(mahu&&!klip.src){const n=matchMedia('(max-aspect-ratio:4/5)').matches?'hero-p':'hero-l';
+  klip.src=n+".mp4";klip.load()}
+ if(mahu&&nampak&&!document.hidden)klip.play().catch(e=>{if(e.name==='NotAllowedError'){mahu=false;label()}});else klip.pause()}
+klip.addEventListener('playing',()=>klip.classList.add('on'));
+play.onclick=()=>{mahu=!mahu;label();main()};
+new IntersectionObserver(e=>{nampak=e[0].isIntersecting;main()}).observe($('#utama'));
+document.addEventListener('visibilitychange',main);label();
+document.readyState==='complete'?main():addEventListener('load',main);
+const tiga=new IntersectionObserver(async e=>{if(!e.some(x=>x.isIntersecting))return;tiga.disconnect();
+ document.querySelectorAll('#stage [data-srcset]').forEach(x=>x.srcset=x.dataset.srcset);document.querySelectorAll('#stage [data-src]').forEach(x=>x.src=x.dataset.src);
+ if(jimat)return;
+ try{const m=await import('./scene.js');window.SCENE=await m.start($('#stage'),{hero:document.createElement('i'),tour:$('#lawatan'),calm});SCENE.pause(calm)}catch(e){console.warn('3D tidak dapat dimuat',e)}
+},{rootMargin:'300px 0px'});tiga.observe($('#lawatan'));
+}
+</script>
+<script>
+{
+/* Buku pengurusan disulitkan dalam buku.bin. Nama dan gambar guru hanya wujud dalam pelayar selepas kod guru dimasukkan. */
+const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const BAB=['','Pentadbiran','Kurikulum','Hal Ehwal Murid','Kokurikulum'],norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’']/g,'').replace(/[^a-z0-9@]+/g,' ').trim();
+const wide=matchMedia('(min-width:901px)');let O=[],J=[],tab=1,sel='';
+const singkat=t=>t.replace(/^Jawatankuasa /,'');
+const huruf=n=>n.split(/ (?:bin|binti) /)[0].split(' ').slice(0,2).map(w=>w[0]).join('');
+const av=p=>p.f?`<img class="av" src="${esc(p.f)}" alt="" loading="lazy" width="44" height="44">`:`<span class="av" aria-hidden="true">${esc(huruf(p.n))}</span>`;
+const nama=p=>(p.g?p.g+' ':'')+p.n;
+const kata=()=>norm($('#q').value).split(' ').filter(Boolean),mod=()=>$('.mod :checked').value;
+const kena=(k,w)=>w.every(x=>k.includes(x));
+function tanda(t,w){const h=w.filter(x=>x.length>1).map(x=>x.replace(/[^a-z0-9]/g,'')).filter(Boolean);return h.length?t.split(new RegExp('('+h.join('|')+')','i')).map((s,i)=>i%2?`<mark>${esc(s)}</mark>`:esc(s)).join(''):esc(t)}
+const itemG=(p,w)=>`<button data-go="guru-${esc(p.id)}">${av(p)}<span>${tanda(nama(p),w)}</span><small>${p.r.length}</small></button>`;
+const itemJ=(j,w)=>`<button data-go="ajk-${esc(j.id)}"><span>${tanda(singkat(j.t),w)}</span></button>`;
+function senarai(){
+ const w=kata(),m=mod();let g=[],a=[],h='';$('#tab').hidden=w.length>0;$('#tab').style.display=w.length?'none':'';
+ if(w.length){if(m!=='ajk')g=O.filter(p=>kena(p.k,w));if(m!=='guru')a=J.filter(j=>kena(j.k,w));
+  if(g.length)h+=`<h3>Guru dan staf (${g.length})</h3>`+g.map(p=>itemG(p,w)).join('');if(a.length)h+=`<h3>AJK dan unit (${a.length})</h3>`+a.map(j=>itemJ(j,w)).join('');
+  if(!h)h=`<p style="padding:14px 0">Tiada padanan untuk “${esc($('#q').value.trim())}”. Cuba satu perkataan sahaja, contohnya nama pertama guru.</p>`}
+ else if(tab===0||m==='guru'){g=O;h=g.map(p=>itemG(p,w)).join('')}
+ else{a=J.filter(j=>j.b===tab);h=a.map(j=>itemJ(j,w)).join('')}
+ $('#tab').innerHTML=[1,2,3,4,0].map(i=>`<button data-tab="${i}" aria-pressed="${(m==='guru'?0:tab)===i}">${i?BAB[i]:'Guru dan staf'}</button>`).join('');
+ $('#senarai').innerHTML=h;
+ const ids=[...g.map(p=>'guru-'+p.id),...a.map(j=>'ajk-'+j.id)];
+ if(ids.length&&!ids.includes(sel)&&!$('#dua').classList.contains('buka'))papar(ids[0]);else kini();
+}
+function kini(){document.querySelectorAll('#senarai button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===sel))}
+function papar(id){
+ sel=id;const x=id.replace(/^(guru|ajk)-/,'');let h='';
+ if(id.startsWith('ajk-')){const j=J.find(j=>j.id===x);if(!j)return;let gr='',n=0;
+  h=`<div class="bar"><h3>${esc(j.t)}</h3><p>${BAB[j.b]}, halaman ${j.p}</p></div><div><div class="brs tj"><b>Jawatan</b><b>Nama</b><b>Catatan</b></div>`+j.r.map(([a,o,t,c,g])=>{let s='';if(g!==gr){gr=g;if(g)s=`<div class="kump">${esc(g)}</div>`}
+   const p=O[o],kos=t==='!';return s+`<div class="brs"><b>${esc(a)}</b>${p?av(p):`<span class="av k" aria-hidden="true">${kos?'?':'•'}</span>`}<span>${p?`<button class="nm" data-go="guru-${esc(p.id)}">${esc(nama(p))}</button>`:kos?'<span class="kos">Kosong, belum dilantik</span>':esc(t)}</span><span>${esc(c)}</span></div>`}).join('')+'</div>';
+  if(j.d.length)h+=`<details><summary>Tugas AJK</summary><ul class="tg">${j.d.map(([k,t])=>{if(k==='h'){n=0;return`<li class="h">${esc(t)}</li>`}return`<li class="${k}"><i>${k==='n'?++n+'.':k==='b'?'•':''}</i>${esc(t)}</li>`}).join('')}</ul></details>`}
+ else{const p=O.find(p=>p.id===x);if(!p)return;let b=0;
+  h=`<div class="org">${av(p)}<div><h3>${esc(nama(p))}</h3><p>${p.r.length} lantikan dalam buku 2027</p></div></div><div>`+p.r.map(({j,a,c,g})=>{let s='';if(j.b!==b){b=j.b;s=`<div class="kump">${BAB[b]}</div>`}return s+`<div class="tgs"><button class="nm" data-go="ajk-${esc(j.id)}">${esc(singkat(j.t))}</button><b>${esc(a||c||'Ahli')}${g||a&&c?`<small>${esc([g,a?c:''].filter(Boolean).join(', '))}</small>`:''}</b></div>`}).join('')+'</div><p class="nota">Tidak termasuk lantikan berkumpulan seperti “Semua Guru Kelas” atau “Semua Ketua Panitia”.</p>'}
+ $('#isi').innerHTML=h;kini();
+}
+const laluan=()=>{const h=location.hash.slice(1),ok=/^(guru|ajk)-/.test(h)&&[...O.map(p=>'guru-'+p.id),...J.map(j=>'ajk-'+j.id)].includes(h);$('#dua').classList.toggle('buka',ok);if(ok){papar(h);return true}};
+function naik(){const e=$('#dua'),y=e.getBoundingClientRect().top;if(!wide.matches||y<0)scrollTo({top:scrollY+y-56,behavior:'instant'})}
+$('#buku').addEventListener('click',e=>{const t=e.target.closest('[data-tab]'),g=e.target.closest('[data-go]');
+ if(t){tab=+t.dataset.tab;if(tab&&mod()==='guru')$('#mod-semua').checked=true;$('#dua').classList.remove('buka');sel='';senarai();$(`[data-tab="${tab}"]`).focus()}
+ if(g){location.hash=g.dataset.go;$('#dua').classList.add('buka');papar(g.dataset.go);naik()}});
+$('#kembali').onclick=()=>{$('#dua').classList.remove('buka');location.hash='senarai';naik()};
+const taip=()=>{$('#dua').classList.remove('buka');senarai()};
+$('#q').addEventListener('input',taip);document.querySelectorAll('.mod input').forEach(i=>i.addEventListener('change',taip));
+addEventListener('hashchange',()=>{if(O.length)laluan()});
+/* Kunci */
+const bersih=t=>t.toLowerCase().replace(/[^a-z0-9]/g,''),simpan={get(){try{return localStorage.getItem('serra-kod')}catch{}},set(v){try{v?localStorage.setItem('serra-kod',v):localStorage.removeItem('serra-kod')}catch{}}};
+let fail;
+async function buka(kod){
+ fail??=fetch('buku.bin').then(r=>{if(!r.ok)throw Error('fail');return r.arrayBuffer()});let b;try{b=await fail}catch(e){fail=null;throw e}
+ const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(bersih(kod)),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b.slice(0,16),iterations:600000},k,{name:'AES-GCM',length:256},false,['decrypt']);
+ let t;try{t=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},key,b.slice(28))}catch{return false}
+ const d=JSON.parse(new TextDecoder().decode(t));O=d.orang;J=d.jk;O.forEach(p=>{p.k=norm(nama(p)+' cikgu');p.r=[]});
+ J.forEach(j=>{j.k=norm(j.t+' ajk jk '+BAB[j.b]);j.r.forEach(([a,o,t,c,g])=>{if(o>=0)O[o].r.push({j,a,c,g})})});
+ $('#kunci').hidden=true;$('#terbuka').hidden=false;
+ if(/^#(guru|ajk)-/.test(location.hash)&&laluan()){senarai();$('#dua').scrollIntoView({behavior:'instant'})}else senarai();
+ return true}
+$('#fkod').onsubmit=async e=>{e.preventDefault();const b=$('#fkod .btn'),v=$('#kod').value;b.disabled=true;$('#ralat').textContent='Membuka buku.';
+ try{if(await buka(v)){simpan.set($('#ingat').checked?bersih(v):'');$('#ralat').textContent='';$('#kod').value='';$('#q').focus({preventScroll:true})}else $('#ralat').textContent='Kod tidak betul. Semak ejaan dan cuba lagi.'}
+ catch(e){console.warn(e);$('#ralat').textContent='Buku tidak dapat dimuatkan. Semak sambungan internet dan cuba lagi.'}
+ b.disabled=false};
+$('#tutup').onclick=()=>{simpan.set('');location.hash='buku';location.reload()};
+const lama=simpan.get();if(lama)buka(lama).then(ok=>{if(!ok)simpan.set('')}).catch(()=>{});
+}
+</script>
+
+</body>
+</html>
