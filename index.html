@@ -26,11 +26,12 @@ a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid #8fbaff;o
 header{position:fixed;inset:0 0 auto;z-index:5;color:#fff;transition:background .3s,color .3s}
 header:not(.solid){background:linear-gradient(#0009,#0000)}header.solid{background:var(--bg);color:var(--ink);box-shadow:0 1px 0 var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;font-size:18px;min-height:44px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;font-size:18px;line-height:1.25;min-height:44px}.logo small{display:block;font-weight:400;font-size:13px;line-height:1.35}
 nav{display:flex;gap:30px}nav a{display:flex;align-items:center;min-height:44px;text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:6px}
 #menu{display:none;width:48px;height:48px;margin-right:-12px;border:0;background:none;color:inherit;padding:12px}
 #menu span{display:block;height:2px;margin:5px 0;background:currentColor}
-@media(max-width:760px){#menu{display:block}nav{display:none;position:absolute;inset:64px 0 auto;flex-direction:column;gap:0;padding:8px 20px 20px;background:var(--bg);color:var(--ink)}nav.open{display:flex}nav a{min-height:54px;border-bottom:1px solid var(--line)}}
+@media(min-width:360px){.logo small{white-space:nowrap}}
+@media(max-width:900px){#menu{display:block}nav{display:none;position:absolute;inset:64px 0 auto;flex-direction:column;gap:0;padding:8px 20px 20px;background:var(--bg);color:var(--ink)}nav.open{display:flex}nav a{min-height:54px;border-bottom:1px solid var(--line)}}
 #latar,#latar img,#latar video{position:absolute;inset:0;width:100%;height:100%}#latar img,#latar video{object-fit:cover}#latar video{opacity:0;transition:opacity .6s}#latar video.on{opacity:1}
 #utama>.wrap{position:relative;z-index:2;text-shadow:0 1px 18px #0009}#play{z-index:2}#utama .btn{text-shadow:none}#utama{position:relative;overflow:hidden;height:100svh;min-height:520px;color:#fff;background:#3c4a3c}#utama::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#000 0,#000000e0 14%,#00000094 34%,#0000003d 50%,#0000 66%),linear-gradient(#0008,#0000 24%)}
 #utama .wrap{padding-top:clamp(112px,20vh,190px)}
@@ -39,7 +40,7 @@ nav{display:flex;gap:30px}nav a{display:flex;align-items:center;min-height:44px;
 @media(max-width:760px){#utama::before{background:linear-gradient(#000d 0,#000000b0 30%,#0006 50%,#0000 72%)}#utama .btn{padding:0 22px}}
 </style>
 <header id="top"><div class="wrap">
-  <a class="logo" href="#utama"><img src="logo.webp" alt="" width="46" height="46">SK Ru Rendang</a>
+  <a class="logo" href="#utama"><img src="logo.webp" alt="" width="46" height="46"><span>SK Ru Rendang<small>Disediakan: Jawatankuasa 3K sekolah</small></span></a>
   <button id="menu" aria-label="Buka menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <nav aria-label="Menu utama"><a href="#buku">Buku pengurusan</a><a href="#lawatan">Lawatan 3D</a><a href="#opr">SeRRa OPR</a><a href="#hubungi">Hubungi</a></nav>
 </div></header>
