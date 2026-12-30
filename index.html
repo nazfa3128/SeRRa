@@ -12,20 +12,16 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#262626,#f2f2f2);--soft:light-dark(#5c5c5c,#b5b5b5);--line:light-dark(#d9d9d9,#3a3a3a);--band:#262626;--blue:#1763d6;--link:light-dark(#1558c0,#7fb0ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px;background:#6d7a72}
+html{scroll-behavior:smooth;scroll-padding-top:64px;background:var(--bg)}
 body{margin:0;color:var(--ink);font:400 17px/1.6 "Albert Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}h1,h2{font-weight:300;line-height:1.12;text-wrap:balance}h2{font-size:clamp(30px,4vw,44px)}
 a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid #8fbaff;outline-offset:3px}
 .wrap{max-width:1240px;margin:auto;padding-inline:clamp(20px,5vw,56px)}
 .btn{display:inline-flex;align-items:center;min-height:52px;padding:0 30px;border-radius:3px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;transition:background .2s}.btn:hover{background:#0f4eb0}
-#stage,#stage img,#stage canvas{position:fixed;inset:0;width:100%;height:100lvh;z-index:-1}
-#stage img{object-fit:cover}#stage canvas{opacity:0;transition:opacity .9s}#stage.on canvas{opacity:1}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div id="stage" aria-hidden="true"><picture><source media="(max-aspect-ratio:4/5)" data-srcset="poster-p.webp"><img data-src="poster-l.webp" alt=""></picture></div>
-
 <style>
 header{position:fixed;inset:0 0 auto;z-index:5;color:#fff;transition:background .3s,color .3s}
 header:not(.solid){background:linear-gradient(#0009,#0000)}header.solid{background:var(--bg);color:var(--ink);box-shadow:0 1px 0 var(--line)}
@@ -60,7 +56,7 @@ nav{display:flex;gap:30px}nav a{display:flex;align-items:center;min-height:44px;
 </style>
 <section class="band"><div class="wrap">
   <h2>Satu laman untuk seluruh warga SeRRa</h2>
-  <p>Capai buku pengurusan sekolah dengan satu klik, kemudian jelajah kawasan sekolah dalam bentuk 3D dari pintu masuk hingga ke padang.</p>
+  <p>Capai buku pengurusan sekolah dengan satu klik, kemudian tonton lawatan 3D kawasan sekolah dari pagi hingga malam.</p>
 </div></section>
 
 <style>
@@ -114,19 +110,18 @@ details{margin-top:24px;border-top:3px solid var(--mag)}summary{min-height:52px;
 </section>
 
 <style>
-#lawatan{color:#fff}
-#lawatan article{height:100vh;height:100lvh;display:flex;align-items:flex-end;background:linear-gradient(90deg,#000b,#0000 62%),linear-gradient(#0000 55%,#0008)}
-#lawatan{background:none}#lawatan .wrap{width:100%;margin-block:0;padding-bottom:clamp(90px,16vh,150px)}
-#lawatan h2{font-size:clamp(36px,5vw,60px)}#lawatan p{margin-top:14px;max-width:40ch;font-size:19px}
-@media(max-width:760px){#lawatan article{background:linear-gradient(#0000 45%,#000b 82%)}}
+#lawatan{background:#050c1e;color:#fff;padding-block:36px clamp(56px,6vw,80px);text-align:center}
+#lawatan p{margin-top:6px;color:#c9d6ea}
+.tonton{width:min(100%,max(300px,calc((100svh - 268px)*16/9)));margin:20px auto 0}
+.tonton video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:4px}
+#bunyi{margin-top:16px;min-height:48px;padding:0 22px;border:1px solid #8fa6c8;border-radius:3px;background:none;color:#fff;font:600 16px "Albert Sans",sans-serif;cursor:pointer}#bunyi:hover{background:#ffffff1c}
+@media(max-width:640px){.tonton video{width:100vw;margin-inline:calc(50% - 50vw);border-radius:0}}
 </style>
-<section id="lawatan" aria-label="Lawatan 3D sekolah">
-  <article><div class="wrap"><h2>Blok A</h2><p>Bangunan Smart Room, menghadap dataran perhimpunan dan tiang bendera.</p></div></article>
-  <article><div class="wrap"><h2>Blok B</h2><p>Bangunan Dewan Sekolah. Jejantas di tingkat dua menyambungkannya dengan Blok A.</p></div></article>
-  <article><div class="wrap"><h2>Blok C</h2><p>Bangunan PPKI, bersebelahan kantin dan surau.</p></div></article>
-  <article><div class="wrap"><h2>Blok I dan Blok J</h2><p>Pejabat sekolah di Blok I. Mercu tanda We ♥ SeRRa berdiri di bulatan hadapannya.</p></div></article>
-  <article><div class="wrap"><h2>Padang sekolah</h2><p>Ruang sukan dan kokurikulum di hadapan blok utama.</p></div></article>
-</section>
+<section id="lawatan"><div class="wrap">
+  <h2>Lawatan 3D SK Ru Rendang</h2>
+  <p>Terbang melintasi sekolah kita, dari pagi hingga malam.</p>
+  <div class="tonton"><video id="tur" controls muted playsinline preload="none" poster="lawatan.webp" aria-label="Video lawatan 3D SK Ru Rendang, 69 saat"></video><button id="bunyi" type="button">Hidupkan bunyi</button></div>
+</div></section>
 
 <style>
 #opr .btn{margin-top:32px}
@@ -145,7 +140,7 @@ footer small{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
   <div><h3>Alamat</h3><p>SK Ru Rendang<br>21600 Marang, Terengganu</p></div>
   <div><h3>Maklumat sekolah</h3><p>Kod sekolah TBA4022<br>PPD Marang</p></div>
   <div><h3>Pautan</h3><a href="#buku">Buku pengurusan</a><a href="#lawatan">Lawatan 3D</a></div>
-  <small>Model 3D ialah gambaran ringkas kawasan sekolah, bukan pelan berskala.</small>
+  <small>Lawatan 3D ialah gambaran kawasan sekolah, bukan pelan berskala.</small>
 </div></footer>
 
 <script>
@@ -153,13 +148,13 @@ footer small{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
 const $=s=>document.querySelector(s);
 const nav=$('nav'),menu=$('#menu'),top=$('header');
 const setMenu=o=>{nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);head()};
-const clear=['#utama','#lawatan'].map($);
+const clear=['#utama'].map($);
 function head(){const y=40;top.classList.toggle('solid',nav.classList.contains('open')||!clear.some(s=>{const r=s.getBoundingClientRect();return r.top<=y&&r.bottom>y}))}
 menu.onclick=()=>setMenu(!nav.classList.contains('open'));nav.onclick=()=>setMenu(false);
 addEventListener('scroll',head,{passive:true});head();
 
 /* Muatan ringan: gambar pegun muncul dahulu, video dimuat selepas halaman siap,
-   dan model 3D hanya dimuat apabila pengguna menghampiri Lawatan 3D. */
+   dan video Lawatan 3D hanya dimuat apabila pengguna sampai ke bahagian itu. */
 const play=$('#play'),klip=$('#klip'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,net=navigator.connection||{};
 const jimat=net.saveData||/2g/.test(net.effectiveType||'');let mahu=!calm&&!jimat,nampak=true;
 const label=()=>play.textContent=mahu?'Jeda video':'Main video';
@@ -172,11 +167,18 @@ play.onclick=()=>{mahu=!mahu;label();main()};
 new IntersectionObserver(e=>{nampak=e[0].isIntersecting;main()}).observe($('#utama'));
 document.addEventListener('visibilitychange',main);label();
 document.readyState==='complete'?main():addEventListener('load',main);
-const tiga=new IntersectionObserver(async e=>{if(!e.some(x=>x.isIntersecting))return;tiga.disconnect();
- document.querySelectorAll('#stage [data-srcset]').forEach(x=>x.srcset=x.dataset.srcset);document.querySelectorAll('#stage [data-src]').forEach(x=>x.src=x.dataset.src);
- if(jimat)return;
- try{const m=await import('./scene.js');window.SCENE=await m.start($('#stage'),{hero:document.createElement('i'),tour:$('#lawatan'),calm});SCENE.pause(calm)}catch(e){console.warn('3D tidak dapat dimuat',e)}
-},{rootMargin:'300px 0px'});tiga.observe($('#lawatan'));
+/* Lawatan 3D: main sendiri tanpa bunyi apabila kelihatan, berhenti apabila ditinggalkan.
+   Jika pengguna menekan jeda sendiri, video tidak disambung secara automatik. */
+const tur=$('#tur'),bunyi=$('#bunyi');let auto=!calm&&!jimat,kita=false;
+tur.src=(innerWidth<=760?'lawatan-p':'lawatan-l')+'.mp4';
+const henti=()=>{if(!tur.paused){kita=true;tur.pause()}};
+new IntersectionObserver(e=>{if(e[0].intersectionRatio>=.5){if(auto&&!document.hidden)tur.play().catch(()=>{})}else if(e[0].intersectionRatio<.15)henti()},{threshold:[0,.15,.5]}).observe(tur);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)henti()});
+tur.addEventListener('pause',()=>{if(!kita&&!tur.ended&&!tur.seeking)auto=false;kita=false});
+tur.addEventListener('play',()=>{if(!calm)auto=true});
+tur.addEventListener('ended',()=>{auto=false;tur.currentTime=66});
+tur.addEventListener('volumechange',()=>bunyi.textContent=tur.muted||!tur.volume?'Hidupkan bunyi':'Matikan bunyi');
+bunyi.onclick=()=>{if(tur.muted||!tur.volume){tur.muted=false;if(!tur.volume)tur.volume=1;tur.play().catch(()=>{})}else tur.muted=true};
 }
 </script>
 <script>
