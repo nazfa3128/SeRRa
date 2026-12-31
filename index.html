@@ -36,19 +36,20 @@ nav{display:flex;gap:30px}nav a{display:flex;align-items:center;min-height:44px;
 #utama>.wrap{position:relative;z-index:2;text-shadow:0 1px 18px #0009}#play{z-index:2}#utama .btn{text-shadow:none}#utama{position:relative;overflow:hidden;height:100svh;min-height:520px;color:#fff;background:#3c4a3c}#utama::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#000 0,#000000e0 14%,#00000094 34%,#0000003d 50%,#0000 66%),linear-gradient(#0008,#0000 24%)}
 #utama .wrap{padding-top:clamp(112px,20vh,190px)}
 #utama h1{font-size:clamp(38px,5.4vw,66px)}#utama p{margin:14px 0 30px;font-size:clamp(19px,2vw,24px);font-weight:300}
+.dpn{display:flex;flex-wrap:wrap;gap:12px}.btn.lut{background:#0006;box-shadow:inset 0 0 0 1px #fffc}.btn.lut:hover{background:#fff;color:#262626}
 #play{position:absolute;right:clamp(16px,4vw,48px);bottom:28px;min-height:44px;padding:0 18px;border:1px solid #fffa;border-radius:3px;background:#0008;color:#fff;font:600 15px "Albert Sans",sans-serif;cursor:pointer}
 @media(max-width:760px){#utama::before{background:linear-gradient(#000d 0,#000000b0 30%,#0006 50%,#0000 72%)}#utama .btn{padding:0 22px}}
 </style>
 <header id="top"><div class="wrap">
   <a class="logo" href="#utama"><img src="logo.webp" alt="" width="46" height="46"><span>SK Ru Rendang<small>Disediakan: Jawatankuasa 3K sekolah</small></span></a>
   <button id="menu" aria-label="Buka menu" aria-expanded="false"><span></span><span></span><span></span></button>
-  <nav aria-label="Menu utama"><a href="#buku">Buku pengurusan</a><a href="#lawatan">Lawatan 3D</a><a href="#opr">SeRRa OPR</a><a href="#hubungi">Hubungi</a></nav>
+  <nav aria-label="Menu utama"><a href="#buku">Buku pengurusan</a><a href="#lawatan">Lawatan 3D</a><a href="#opr">SeRRa OPR</a><a href="#hubungi">Hubungi</a><a href="#analitik" id="nAnal" hidden>Analitik</a></nav>
 </div></header>
 <main>
 <section id="utama"><div id="latar" aria-hidden="true"><picture><source media="(max-aspect-ratio:4/5)" srcset="hero-p.webp"><img src="hero-l.webp" alt="" fetchpriority="high"></picture><video id="klip" muted loop playsinline preload="none" disablepictureinpicture></video></div><div class="wrap">
   <h1>SeRRa di hatiku.<br>Namamu teratas.</h1>
   <p>SK Ru Rendang, Marang.</p>
-  <a class="btn" href="#buku">Buku Pengurusan Sekolah</a>
+  <div class="dpn"><a class="btn" href="#buku">Buku Pengurusan Sekolah</a><a class="btn lut" target="_blank" rel="noopener" href="https://nazfa3128.github.io/SeRRaOPR/?dari=buku">SeRRa OPR</a></div>
 </div><button id="play" type="button">Jeda video</button></section>
 
 <style>
@@ -134,14 +135,38 @@ footer small{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
 <section class="band" id="opr"><div class="wrap">
   <h2>SeRRa OPR</h2>
   <p>Cari laporan OPR dan PLC sekolah, atau hantar laporan baharu.</p>
-  <a class="btn" target="_blank" rel="noopener" href="https://nazfa3128.github.io/SeRRaOPR/">Buka SeRRa OPR</a>
+  <a class="btn" target="_blank" rel="noopener" href="https://nazfa3128.github.io/SeRRaOPR/?dari=buku">Buka SeRRa OPR</a>
 </div></section>
+<style>
+#analitik{--ungu:#5b1a73;--garis:light-dark(#e6d0ec,#432a52);--teks:light-dark(#5b1a73,#dcb4ea);min-height:80svh;padding-block:104px 80px;display:none}
+.anal #analitik{display:block}.anal main>:not(#analitik){display:none}
+#analitik h2{color:var(--teks)}#analitik h3{font-size:17px;font-weight:600;line-height:1.35}#pAnal{margin:10px 0 24px;color:var(--soft);max-width:70ch}
+.tmp{display:flex;flex-wrap:wrap;gap:8px}.tmp button{min-height:44px;padding:0 18px;border:1px solid var(--garis);border-radius:3px;background:none;color:inherit;font:600 16px "Albert Sans",sans-serif;cursor:pointer}.tmp [aria-pressed=true]{background:var(--ungu);border-color:var(--ungu);color:#fff}
+.angka{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;margin:28px 0 44px}.angka div{border-top:4px solid #b83ab8;padding-top:14px}.angka b{display:block;font-weight:300;font-size:60px;line-height:1.15;color:var(--teks);font-variant-numeric:tabular-nums}.angka b small{font-size:18px;font-weight:400;margin-left:8px}.angka p{color:var(--soft)}
+#harian{border-collapse:collapse;width:100%;max-width:720px;margin:12px 0 40px;font-variant-numeric:tabular-nums}#harian th,#harian td{padding:10px 12px 10px 0;border-bottom:1px solid var(--garis);text-align:left;font-weight:400}#harian thead th{font-weight:600}#harian .n{text-align:right;width:84px}
+#pml{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:8px}#pml code{font-size:15px;overflow-wrap:anywhere}#pml button,#kAdm{min-height:44px;padding:0 16px;border:1px solid var(--garis);border-radius:3px;background:none;color:inherit;font:600 15px "Albert Sans",sans-serif;cursor:pointer}#kAdm{margin-top:40px}
+#bAdm{min-height:44px;padding:0 4px;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#dAdm{width:min(420px,calc(100vw - 32px));border:0;border-radius:4px;padding:28px;background:var(--bg);color:var(--ink)}#dAdm::backdrop{background:#000a}#dAdm h2{font-size:28px}#dAdm p{margin-top:8px;color:var(--soft)}#dAdm label{display:block;margin:20px 0 6px;font-weight:600}
+#dAdm input{width:100%;height:52px;padding:0 14px;border:1px solid var(--soft);border-radius:3px;background:transparent;color:inherit;font:400 18px "Albert Sans",sans-serif}#dAdm .btn{border:0;font:600 16px "Albert Sans",sans-serif;cursor:pointer}#dAdm .ak{display:flex;gap:10px;margin-top:18px}#dAdm .ak [type=button]{background:none;color:inherit;box-shadow:inset 0 0 0 1px var(--soft)}#dAdm #rAdm{min-height:1.6em;color:light-dark(#b3261e,#ffb4ab);font-weight:600}
+@media(max-width:700px){.angka{grid-template-columns:minmax(0,1fr);gap:24px}.angka b{font-size:48px}}
+</style>
+<section id="analitik"><div class="wrap">
+  <h2>Analitik</h2><p id="pAnal" role="status"></p>
+  <div class="tmp" role="group" aria-label="Tempoh"><button type="button" data-t="h7" aria-pressed="false">7 hari</button><button type="button" data-t="h30" aria-pressed="false">30 hari</button><button type="button" data-t="semua" aria-pressed="true">Semua</button></div>
+  <div class="angka" id="angka"></div>
+  <h3>Lawatan 14 hari terakhir</h3><table id="harian"><thead><tr><th scope="col">Tarikh</th><th scope="col" class="n">Orang</th><th scope="col" class="n">Lawatan</th></tr></thead><tbody></tbody></table>
+  <h3>Pautan untuk mylink.la/serra</h3><div id="pml"><code>https://nazfa3128.github.io/SeRRa/?dari=mylink</code><button type="button">Salin</button></div>
+  <button type="button" id="kAdm">Log keluar admin</button>
+</div></section>
+<dialog id="dAdm" aria-labelledby="tAdm"><form method="dialog" id="fAdm"><h2 id="tAdm">Log masuk admin</h2><p id="nAdm">Untuk melihat analitik laman.</p>
+  <label for="kAdmin">Password admin</label><input id="kAdmin" type="password" autocomplete="current-password" required><div id="ulang" hidden><label for="kAdmin2">Taip sekali lagi</label><input id="kAdmin2" type="password" autocomplete="new-password"></div><p id="rAdm" role="alert"></p>
+  <div class="ak"><button class="btn" id="hAdm">Log masuk</button><button class="btn" type="button" id="xAdm">Batal</button></div></form></dialog>
 </main>
 <footer id="hubungi"><div class="wrap">
   <div><h3>Alamat</h3><p>SK Ru Rendang<br>21600 Marang, Terengganu</p></div>
   <div><h3>Maklumat sekolah</h3><p>Kod sekolah TBA4022<br>PPD Marang</p></div>
-  <div><h3>Pautan</h3><a href="#buku">Buku pengurusan</a><a href="#lawatan">Lawatan 3D</a></div>
-  <small>Lawatan 3D ialah gambaran kawasan sekolah, bukan pelan berskala.</small>
+  <div><h3>Pautan</h3><a href="#buku">Buku pengurusan</a><a href="#lawatan">Lawatan 3D</a><a target="_blank" rel="noopener" href="https://nazfa3128.github.io/SeRRaOPR/?dari=buku">SeRRa OPR</a></div>
+  <small>Lawatan 3D ialah gambaran kawasan sekolah, bukan pelan berskala. Bilangan lawatan dikira tanpa merekod nama. <button id="bAdm" type="button">Log masuk admin</button></small>
 </div></footer>
 
 <script>
@@ -247,10 +272,39 @@ async function buka(kod){
  if(/^#(guru|ajk)-/.test(location.hash)&&laluan()){senarai();$('#dua').scrollIntoView({behavior:'instant'})}else senarai();
  return true}
 $('#fkod').onsubmit=async e=>{e.preventDefault();const b=$('#fkod .btn'),v=$('#kod').value;b.disabled=true;$('#ralat').textContent='Membuka buku.';
- try{if(await buka(v)){simpan.set($('#ingat').checked?bersih(v):'');$('#ralat').textContent='';$('#kod').value='';$('#q').focus({preventScroll:true})}else $('#ralat').textContent='Kod tidak betul. Semak ejaan dan cuba lagi.'}
+ try{if(await buka(v)){simpan.set($('#ingat').checked?bersih(v):'');$('#ralat').textContent='';$('#kod').value='';$('#q').focus({preventScroll:true})}else $('#ralat').textContent='Kod tidak betul. Cuba lagi. Admin: tekan Log masuk admin di bahagian bawah laman.'}
  catch(e){console.warn(e);$('#ralat').textContent='Buku tidak dapat dimuatkan. Semak sambungan internet dan cuba lagi.'}
  b.disabled=false};
 $('#tutup').onclick=()=>{simpan.set('');location.hash='buku';location.reload()};
+/* Analitik: nombor peranti rawak sahaja, tanpa nama. Password dicincang dalam pelayar dan tidak pernah dihantar. */
+const ANAL='https://script.google.com/macros/s/AKfycbww1CX1PPy9e-JRPxLJH-xaSBp9rI2ymEJcqrTN5J0iN4IDUFb9c8pX3n4ap2K1B8DT/exec',ls={get(k){try{return localStorage.getItem(k)}catch{}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+const minta=async(aksi,b)=>{let r;try{r=await(await fetch(ANAL,{method:'POST',body:JSON.stringify({aksi,...b})})).json()}catch{throw Error('Tidak dapat menghubungi sistem analitik. Semak internet dan cuba lagi.')}if(!r.ok)throw Object.assign(Error(r.ralat||'Permintaan gagal.'),{tamat:r.tamat});return r};
+const cincang=async t=>[...new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode('serra-analitik-2027'),iterations:600000},await crypto.subtle.importKey('raw',new TextEncoder().encode(t.trim()),'PBKDF2',false,['deriveBits']),256))].map(x=>x.toString(16).padStart(2,'0')).join('');
+const PUNCA=(()=>{const u=new URL(location.href);let d=(u.searchParams.get('dari')||'').toLowerCase();if(!['opr','mylink'].includes(d)){let a=null;try{a=new URL(document.referrer)}catch{}
+ d=a&&/(^|\.)mylink\.la$/.test(a.hostname)?'mylink':a&&a.hostname==='nazfa3128.github.io'&&/^\/SeRRaOPR(\/|$)/i.test(a.pathname)?'opr':'terus'}
+ if(u.searchParams.has('dari')){u.searchParams.delete('dari');history.replaceState(null,'',u)}return d})();
+/* Muat semula dalam 30 minit tidak dikira sebagai lawatan baharu; lawatan admin tidak dikira */
+if(!ls.get('serra-admin')&&!navigator.webdriver){const k='serra-lawat-'+PUNCA,t=Math.max(+ls.get(k)||0,PUNCA==='terus'?Math.max(+ls.get('serra-lawat-opr')||0,+ls.get('serra-lawat-mylink')||0):0);
+ if(Date.now()-t>18e5){let p=ls.get('serra-peranti');if(!/^[a-f0-9]{16}$/.test(p||'')){p=[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,'0')).join('');ls.set('serra-peranti',p)}
+  minta('lawat',{peranti:p,dari:PUNCA}).then(()=>ls.set(k,Date.now())).catch(()=>{})}}
+let AN=null,tempoh='semua';const dAdm=$('#dAdm'),tkh=h=>new Date(h+'T00:00:00').toLocaleDateString('ms-MY',{day:'numeric',month:'long',year:'numeric'});
+function paparAnal(){document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tempoh));if(!AN)return;const x=AN[tempoh];
+ $('#angka').innerHTML=[['Melawat laman ini','semua'],['Datang dari SeRRa OPR','opr'],['Datang dari mylink.la/serra','mylink']].map(([t,k])=>`<div><h3>${t}</h3><b>${+x[k].orang}<small>orang</small></b><p>${+x[k].kali} lawatan</p></div>`).join('');
+ $('#harian tbody').innerHTML=AN.harian.map(h=>`<tr><td>${esc(tkh(h.h))}</td><td class="n">${+h.orang}</td><td class="n">${+h.kali}</td></tr>`).join('')||'<tr><td colspan="3">Belum ada lawatan.</td></tr>'}
+async function muatAnal(){const p=$('#pAnal');p.textContent='Memuatkan analitik.';try{AN=await minta('analitik',{token:ls.get('serra-admin')});p.textContent=(AN.mula?`Direkod sejak ${tkh(AN.mula)}. `:'Belum ada lawatan direkod. ')+'Setiap telefon atau komputer dikira sebagai seorang. Lawatan admin tidak dikira.';paparAnal()}catch(e){p.textContent=e.message;if(e.tamat){ls.set('serra-admin',null);admin()}}}
+function admin(){const a=!!ls.get('serra-admin');$('#nAnal').hidden=!a;$('#bAdm').hidden=a;const h=a&&location.hash==='#analitik',dulu=document.body.classList.contains('anal');document.body.classList.toggle('anal',h);
+ if(h&&!dulu){scrollTo({top:0,behavior:'instant'});muatAnal()}else if(dulu&&!h){const e=location.hash.length>1&&document.getElementById(location.hash.slice(1));e?e.scrollIntoView({behavior:'instant'}):scrollTo(0,0)}dispatchEvent(new Event('scroll'))}
+addEventListener('hashchange',admin);
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tempoh=b.dataset.t;paparAnal()});
+let sekali='';
+function bukaAdm(){$('#rAdm').textContent='';$('#kAdmin').value=$('#kAdmin2').value='';$('#ulang').hidden=!sekali;$('#tAdm').textContent=sekali?'Tetapkan password admin':'Log masuk admin';$('#nAdm').textContent=sekali?'Sekurang-kurangnya 6 aksara. Boleh sama dengan password admin SeRRa OPR.':'Untuk melihat analitik laman.';$('#hAdm').textContent=sekali?'Simpan':'Log masuk';$('#kAdmin').autocomplete=sekali?'new-password':'current-password';dAdm.showModal()}
+$('#bAdm').onclick=()=>{sekali='';bukaAdm()};
+{const m=/^#sediakan=([a-f0-9]{32})$/.exec(location.hash);if(m){sekali=m[1];history.replaceState(null,'',location.pathname);bukaAdm()}}$('#xAdm').onclick=()=>dAdm.close();
+$('#fAdm').onsubmit=async e=>{e.preventDefault();const b=$('#hAdm'),v=$('#kAdmin').value.trim();if(sekali){const x=v.length<6?'Password perlu sekurang-kurangnya 6 aksara.':v==='4022'||/^tba4022$/i.test(v)?'Pilih password yang lain daripada kod guru.':v!==$('#kAdmin2').value.trim()?'Dua password itu tidak sama.':'';if(x){$('#rAdm').textContent=x;return}}b.disabled=true;$('#rAdm').textContent=sekali?'Menyimpan password.':'Menyemak password.';
+ try{const r=await minta(sekali?'sedia':'masuk',{kunci:await cincang(v),...(sekali?{sekali}:{})});sekali='';$('#kAdmin').value=$('#kAdmin2').value='';ls.set('serra-admin',r.token);dAdm.close();if(!O.length&&r.buku)buka(r.buku).catch(()=>{});if(location.hash==='#analitik')admin();else location.hash='analitik'}catch(x){$('#rAdm').textContent=x.message}b.disabled=false};
+$('#kAdm').onclick=()=>{ls.set('serra-admin',null);AN=null;history.replaceState(null,'',location.pathname);admin()};
+$('#pml button').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText($('#pml code').textContent);b.textContent='Disalin'}catch{getSelection().selectAllChildren($('#pml code'));b.textContent='Tekan salin'}setTimeout(()=>b.textContent='Salin',2500)};
+admin();
 const lama=simpan.get();if(lama)buka(lama).then(ok=>{if(!ok)simpan.set('')}).catch(()=>{});
 }
 </script>
