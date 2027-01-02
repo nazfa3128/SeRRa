@@ -221,7 +221,7 @@ const nama=p=>(p.g?p.g+' ':'')+p.n;
 const kata=()=>norm($('#q').value).split(' ').filter(Boolean),mod=()=>$('.mod :checked').value;
 const kena=(k,w)=>w.every(x=>k.includes(x));
 function tanda(t,w){const h=w.filter(x=>x.length>1).map(x=>x.replace(/[^a-z0-9]/g,'')).filter(Boolean);return h.length?t.split(new RegExp('('+h.join('|')+')','i')).map((s,i)=>i%2?`<mark>${esc(s)}</mark>`:esc(s)).join(''):esc(t)}
-const itemG=(p,w)=>`<button data-go="guru-${esc(p.id)}">${av(p)}<span>${tanda(nama(p),w)}</span><small>${p.r.length}</small></button>`;
+const itemG=(p,w)=>`<button data-go="guru-${esc(p.id)}">${av(p)}<span>${tanda(nama(p),w)}</span><small>${p.r.filter(x=>x.u!==1).length}</small></button>`;
 const itemJ=(j,w)=>`<button data-go="ajk-${esc(j.id)}"><span>${tanda(singkat(j.t),w)}</span></button>`;
 function senarai(){
  const w=kata(),m=mod();let g=[],a=[],h='';$('#tab').hidden=w.length>0;$('#tab').style.display=w.length?'none':'';
@@ -239,11 +239,11 @@ function kini(){document.querySelectorAll('#senarai button').forEach(b=>b.setAtt
 function papar(id){
  sel=id;const x=id.replace(/^(guru|ajk)-/,'');let h='';
  if(id.startsWith('ajk-')){const j=J.find(j=>j.id===x);if(!j)return;let gr='',n=0;
-  h=`<div class="bar"><h3>${esc(j.t)}</h3><p>${BAB[j.b]}, halaman ${j.p}</p></div><div><div class="brs tj"><b>Jawatan</b><b>Nama</b><b>Catatan</b></div>`+j.r.map(([a,o,t,c,g])=>{let s='';if(g!==gr){gr=g;if(g)s=`<div class="kump">${esc(g)}</div>`}
-   const p=O[o],kos=t==='!';return s+`<div class="brs"><b>${esc(a)}</b>${p?av(p):`<span class="av k" aria-hidden="true">${kos?'?':'•'}</span>`}<span>${p?`<button class="nm" data-go="guru-${esc(p.id)}">${esc(nama(p))}</button>`:kos?'<span class="kos">Kosong, belum dilantik</span>':esc(t)}</span><span>${esc(c)}</span></div>`}).join('')+'</div>';
+  h=`<div class="bar"><h3>${esc(j.t)}</h3><p>${BAB[j.b]}, halaman ${j.p}</p></div><div><div class="brs tj"><b>Jawatan</b><b>Nama</b><b>Catatan</b></div>`+j.r.map(([a,o,t,c,g,u])=>{let s='';if(g!==gr){gr=g;const ahli=u===1?j.r.filter(x=>x[4]===g&&x[5]===1).length:0;if(g)s=`<div class="kump">${esc(g)}${ahli&&/^(Semua|Guru|PPM)/.test(g)?` (${ahli} orang)`:''}</div>`}
+   const p=O[o],kos=t==='!';return s+`<div class="brs"><b>${esc(a)}</b>${p?av(p):`<span class="av k" aria-hidden="true">${kos?'?':'•'}</span>`}<span>${p?`<button class="nm" data-go="guru-${esc(p.id)}">${esc(nama(p))}</button>`:kos?'<span class="kos">Kosong, belum dilantik</span>':u?`<button class="nm" data-go="ajk-${esc(u)}">${esc(t)}</button>`:esc(t)}</span><span>${esc(c)}</span></div>`}).join('')+'</div>';
   if(j.d.length)h+=`<details><summary>Tugas AJK</summary><ul class="tg">${j.d.map(([k,t])=>{if(k==='h'){n=0;return`<li class="h">${esc(t)}</li>`}return`<li class="${k}"><i>${k==='n'?++n+'.':k==='b'?'•':''}</i>${esc(t)}</li>`}).join('')}</ul></details>`}
- else{const p=O.find(p=>p.id===x);if(!p)return;let b=0;
-  h=`<div class="org">${av(p)}<div><h3>${esc(nama(p))}</h3><p>${p.r.length} lantikan dalam buku 2027</p></div></div><div>`+p.r.map(({j,a,c,g})=>{let s='';if(j.b!==b){b=j.b;s=`<div class="kump">${BAB[b]}</div>`}return s+`<div class="tgs"><button class="nm" data-go="ajk-${esc(j.id)}">${esc(singkat(j.t))}</button><b>${esc(a||c||'Ahli')}${g||a&&c?`<small>${esc([g,a?c:''].filter(Boolean).join(', '))}</small>`:''}</b></div>`}).join('')+'</div><p class="nota">Tidak termasuk lantikan berkumpulan seperti “Semua Guru Kelas” atau “Semua Ketua Panitia”.</p>'}
+ else{const p=O.find(p=>p.id===x);if(!p)return;const kh=p.r.filter(x=>x.u!==1),bk=p.r.filter(x=>x.u===1),brs=L=>{let b=0;return L.map(({j,a,c,g})=>{let s='';if(j.b!==b){b=j.b;s=`<div class="kump">${BAB[b]}</div>`}return s+`<div class="tgs"><button class="nm" data-go="ajk-${esc(j.id)}">${esc(singkat(j.t))}</button><b>${esc(a||c||'Ahli')}${g||a&&c?`<small>${esc([g,a?c:''].filter(Boolean).join(', '))}</small>`:''}</b></div>`}).join('')};
+  h=`<div class="org">${av(p)}<div><h3>${esc(nama(p))}</h3><p>${kh.length} lantikan dalam buku 2027${bk.length?`, dan ${bk.length} lagi sebagai ahli berkumpulan`:''}</p></div></div>${brs(kh)}${bk.length?`<details><summary>Sebagai ahli berkumpulan (${bk.length})</summary>${brs(bk)}</details>`:''}<p class="nota">Belum termasuk lantikan sebagai “Semua guru mata pelajaran”, kerana senarai guru setiap mata pelajaran tiada dalam buku.</p>`}
  $('#isi').innerHTML=h;kini();
 }
 const laluan=()=>{const h=location.hash.slice(1),ok=/^(guru|ajk)-/.test(h)&&[...O.map(p=>'guru-'+p.id),...J.map(j=>'ajk-'+j.id)].includes(h);$('#dua').classList.toggle('buka',ok);if(ok){papar(h);return true}};
@@ -267,7 +267,7 @@ async function buka(kod){
  if(!key)return false;
  const t=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(q,q+12)},key,b.slice(q+12));
  const d=JSON.parse(new TextDecoder().decode(t));O=d.orang;J=d.jk;O.forEach(p=>{p.k=norm(nama(p)+' cikgu');p.r=[]});
- J.forEach(j=>{j.k=norm(j.t+' ajk jk '+BAB[j.b]);j.r.forEach(([a,o,t,c,g])=>{if(o>=0)O[o].r.push({j,a,c,g})})});
+ J.forEach(j=>{j.k=norm(j.t+' ajk jk '+BAB[j.b]);j.r.forEach(([a,o,t,c,g,u])=>{if(o>=0&&!(u&&O[o].r.some(x=>x.j===j)))O[o].r.push({j,a,c,g,u})})});
  $('#kunci').hidden=true;$('#terbuka').hidden=false;
  if(/^#(guru|ajk)-/.test(location.hash)&&laluan()){senarai();$('#dua').scrollIntoView({behavior:'instant'})}else senarai();
  return true}
